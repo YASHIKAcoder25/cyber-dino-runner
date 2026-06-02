@@ -1,0 +1,427 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow:hidden;
+  background:black;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* GAME AREA */
+.game{
+  position:relative;
+  width:100vw;
+  height:100vh;
+
+  background:
+  linear-gradient(to bottom,
+  #050816 0%,
+  #0b1026 50%,
+  #111827 100%);
+
+  overflow:hidden;
+}
+
+/* SCORE */
+.score{
+  position:absolute;
+  top:30px;
+  right:40px;
+
+  color:#00f7ff;
+  font-size:40px;
+  font-weight:bold;
+
+  text-shadow:
+  0 0 10px #00f7ff,
+  0 0 20px #00f7ff;
+
+  z-index:100;
+}
+
+/* DINO */
+/* DINO */
+/* DINO */
+.dino{
+  position:absolute;
+
+  width:90px;
+  height:90px;
+
+  left:100px;
+  bottom:120px;
+
+  background:#00f7ff;
+
+  clip-path: polygon(
+    0% 100%,
+    0% 40%,
+    15% 40%,
+    15% 20%,
+    35% 20%,
+    35% 0%,
+    75% 0%,
+    75% 20%,
+    100% 20%,
+    100% 60%,
+    85% 60%,
+    85% 100%,
+    65% 100%,
+    65% 75%,
+    45% 75%,
+    45% 100%,
+    25% 100%,
+    25% 60%,
+    15% 60%,
+    15% 100%
+  );
+
+  box-shadow:
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+
+  animation:
+    dinoRun 0.25s infinite alternate;
+}
+/* RUNNING EFFECT */
+@keyframes run{
+
+  from{
+    transform:translateY(0px);
+  }
+
+  to{
+    transform:translateY(-4px);
+  }
+
+}
+/* EYE */
+.eye{
+  position:absolute;
+
+  width:10px;
+  height:10px;
+
+  background:black;
+
+  border-radius:50%;
+
+  top:18px;
+  right:18px;
+
+  animation: blink 3s infinite;
+}
+/* MOUTH */
+.mouth{
+  position:absolute;
+
+  width:18px;
+  height:4px;
+
+  background:black;
+
+  border-radius:10px;
+
+  top:38px;
+  right:5px;
+
+  animation: mouthMove 0.4s infinite alternate;
+}
+/* LEGS */
+.leg{
+  position:absolute;
+
+  width:12px;
+  height:28px;
+
+  background:#00d0ff;
+
+  bottom:-20px;
+
+  border-radius:5px;
+
+  box-shadow:
+    0 0 10px #00f7ff;
+}
+
+/* LEFT LEG */
+.leg1{
+  left:25px;
+
+  animation: legMove 0.2s infinite alternate;
+}
+
+/* RIGHT LEG */
+.leg2{
+  left:55px;
+
+  animation: legMove 0.2s infinite alternate-reverse;
+}
+/* DINO BOUNCE */
+@keyframes dinoRun{
+
+  from{
+    transform:translateY(0px);
+  }
+
+  to{
+    transform:translateY(-4px);
+  }
+
+}
+
+/* BLINK */
+@keyframes blink{
+
+  0%, 45%, 100%{
+    height:10px;
+  }
+
+  50%{
+    height:2px;
+  }
+
+}
+
+/* MOUTH MOVE */
+@keyframes mouthMove{
+
+  from{
+    width:18px;
+  }
+
+  to{
+    width:10px;
+  }
+
+}
+
+/* LEG MOVEMENT */
+@keyframes legMove{
+
+  from{
+    transform:rotate(15deg);
+  }
+
+  to{
+    transform:rotate(-15deg);
+  }
+
+}
+
+/* GROUND */
+.ground{
+  position:absolute;
+  bottom:0;
+
+  width:300%;
+  height:120px;
+
+  background:
+  repeating-linear-gradient(
+    90deg,
+    #ff00ea 0px,
+    #ff00ea 40px,
+    #111 40px,
+    #111 80px
+  );
+
+  box-shadow:
+  0 0 20px #ff00ea,
+  0 0 40px #ff00ea inset;
+
+  animation: moveGround 2s linear infinite;
+}
+
+/* GROUND MOVEMENT */
+@keyframes moveGround{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-33.33%);
+  }
+
+}
+
+/* CACTUS */
+.cactus{
+  position:absolute;
+
+  width:50px;
+  height:90px;
+
+  bottom:120px;
+
+  background:#00ff88;
+
+  border-radius:8px;
+
+  box-shadow:
+  0 0 20px #00ff88,
+  0 0 40px #00ff88;
+}
+/* FLYING ENEMY */
+.bird{
+
+  width:70px;
+  height:40px;
+
+  background:#ffcc00;
+
+  border-radius:20px;
+
+  box-shadow:
+  0 0 20px #ffcc00,
+  0 0 40px #ffcc00;
+}
+
+/* RESTART BUTTON */
+.restart{
+  position:absolute;
+
+  top:100px;
+  right:40px;
+
+  padding:15px 30px;
+
+  border:none;
+  border-radius:10px;
+
+  background:#ff0055;
+  color:white;
+
+  font-size:20px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 0 20px #ff0055,
+  0 0 40px #ff0055;
+
+  transition:0.3s;
+
+  z-index:100;
+}
+
+.restart:hover{
+  transform:scale(1.1);
+}
+
+/* MOON */
+.moon{
+  position:absolute;
+
+  width:140px;
+  height:140px;
+
+  border-radius:50%;
+
+  top:60px;
+  right:120px;
+
+  background:
+    radial-gradient(
+      circle,
+      #ffffff,
+      #00f7ff
+    );
+
+  box-shadow:
+    0 0 40px #00f7ff,
+    0 0 80px #00f7ff,
+    0 0 120px #00f7ff;
+
+  animation:
+    moonFloat 6s ease-in-out infinite;
+}
+
+/* STARS */
+.stars{
+  position:absolute;
+
+  width:300%;
+  height:100%;
+
+  background-image:
+    radial-gradient(
+      white 1px,
+      transparent 1px
+    );
+
+  background-size:
+    80px 80px;
+
+  opacity:0.6;
+
+  animation:
+    starsMove 50s linear infinite;
+}
+
+/* SECOND STAR LAYER */
+.stars2{
+
+  opacity:0.3;
+
+  background-size:
+    120px 120px;
+
+
+  animation-duration:90s;
+
+
+}
+
+/* HORIZON */
+.horizon{
+  position:absolute;
+
+  bottom:120px;
+
+  width:100%;
+  height:250px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255,0,255,0.25),
+      transparent
+    );
+
+  filter:blur(30px);
+}
+/* MOON FLOAT */
+@keyframes moonFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* STARS MOVE */
+@keyframes starsMove{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-33%);
+  }
+
+}
